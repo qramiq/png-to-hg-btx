@@ -44,14 +44,22 @@ make
 
 ## Sample output
 
-The repository contains a real converted sample from the `0069` sprite:
+The repository contains a compact converted sprite sample:
 
-<img src="examples/0069.png" alt="Converted 0069 sprite sample" width="128">
+<img src="examples/sample-sprite.png" alt="Compact converted sprite sample" width="128">
 
-- [Download the sample PNG](examples/0069.png)
+- [Download the compact sample PNG](examples/sample-sprite.png)
 - [Download the matching JASC-PAL palette](examples/0069-hero.pal)
 
-The sample is an indexed PNG with 4 bits per pixel, 16 palette entries, and the same palette order as the `.pal` file. The palette uses CRLF line endings as required by hg-engine.
+### Palette preview
+
+The 16 palette entries are shown below in the same order as the indexed PNG and the `.pal` file:
+
+<img src="examples/0069-palette.png" alt="16-color palette preview" width="256">
+
+The full-size converted test sheet is also available as [0069.png](examples/0069.png).
+
+The compact sample is an indexed PNG with 4 bits per pixel and the same 16-color palette order as the `.pal` file. The palette uses CRLF line endings as required by hg-engine.
 
 ## Input requirements
 
