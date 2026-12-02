@@ -27,6 +27,11 @@ You can use the converter in either of two ways:
 
 The Python script is the primary, editable version. The Windows `.exe` is only a convenient packaged option; both use the same converter logic.
 
+### Downloads
+
+- [Python source bundle](https://github.com/qramiq/png-to-hg-btx/releases/download/v1.0.0/PNG_to_HG_BTX-python-source.zip) — editable script, dependencies, and documentation
+- [Windows executable](https://github.com/qramiq/png-to-hg-btx/releases/download/v1.0.0/PNG_to_HG_BTX-v1.0.0.exe) — ready to run without Python
+
 ### Option A: run the Python script
 
 Install Python 3.10 or newer, then install Pillow and run:
@@ -43,11 +48,15 @@ For a ready-to-use bundle containing the script, `requirements.txt`, and the scr
 
 ### Option B: use the Windows executable
 
+For the easiest setup, download the [pre-built Windows executable](https://github.com/qramiq/png-to-hg-btx/releases/download/v1.0.0/PNG_to_HG_BTX-v1.0.0.exe) from the latest release and double-click it.
+
+To build the executable yourself:
+
 1. Install [Python 3.10 or newer](https://www.python.org/downloads/windows/).
 2. Download this repository and double-click `build_windows.bat`.
 3. The finished application will be created at `dist\PNG_to_HG_BTX.exe`.
-4. Double-click the executable, select a PNG, and choose where to save the converted PNG.
-5. The matching `*-hero.pal` file is created next to it.
+
+In either case, select a PNG and choose where to save the converted output. The matching `*-hero.pal` file is created next to it.
 
 The executable has a small file-selection GUI and does not require a separate Python installation after it has been built.
 
