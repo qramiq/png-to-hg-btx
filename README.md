@@ -28,7 +28,7 @@ The executable has a small file-selection GUI and does not require a separate Py
 
 ## hg-engine example
 
-For overworld entry `0069`, place the generated files here:
+For overworld entry `0069`, place the output files here:
 
 ```text
 data\graphics\overworlds\0069.png
