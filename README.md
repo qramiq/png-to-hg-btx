@@ -16,7 +16,32 @@ The converter produces two matching files:
 
 This avoids common hg-engine errors such as `unsupported color type`, `NUL character in file`, and `LF line endings aren't supported`.
 
-## Quick start on Windows
+## Choose how to run it
+
+You can use the converter in either of two ways:
+
+| Option | Best for | What you need |
+| --- | --- | --- |
+| **Python script** | Developers, modders, and anyone who wants the source directly | Python 3.10+ and Pillow |
+| **Windows executable** | Users who want a double-click application | Nothing after downloading the `.exe` |
+
+The Python script is the primary, editable version. The Windows `.exe` is only a convenient packaged option; both use the same converter logic.
+
+### Option A: run the Python script
+
+Install Python 3.10 or newer, then install Pillow and run:
+
+```bash
+python -m pip install -r requirements.txt
+python PNG_to_HG_BTX.py
+```
+
+Without arguments, the script opens the small GUI. For command-line use, see [Command-line mode](#command-line-mode).
+
+You can also download the script directly from [`PNG_to_HG_BTX.py`](PNG_to_HG_BTX.py).
+For a ready-to-use bundle containing the script, `requirements.txt`, and the script documentation, download [`PNG_to_HG_BTX-python-source.zip`](https://github.com/qramiq/png-to-hg-btx/releases/download/v1.0.0/PNG_to_HG_BTX-python-source.zip).
+
+### Option B: use the Windows executable
 
 1. Install [Python 3.10 or newer](https://www.python.org/downloads/windows/).
 2. Download this repository and double-click `build_windows.bat`.
