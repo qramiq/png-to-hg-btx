@@ -1,51 +1,89 @@
 # PNG to HG-BTX Converter
 
-This small GUI converts a PNG into the format expected by the hg-engine BTX importer:
+A small Windows-friendly GUI tool for converting sprite sheets into the exact image and palette format expected by the [hg-engine](https://github.com/BluRosie/hg-engine) BTX importer.
 
-- indexed PNG, Color Type 3
-- 4 bits per pixel (4bpp)
-- maximum 16 colors
-- matching `JASC-PAL` palette
-- Windows CRLF line endings in the `.pal` file
-- identical palette order in the PNG and `.pal`
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Pillow](https://img.shields.io/badge/Pillow-image%20processing-8A2BE2)
+![Format](https://img.shields.io/badge/output-4bpp%20%7C%2016%20colors-2ea44f)
+![Platform](https://img.shields.io/badge/platform-Windows-0078D4?logo=windows&logoColor=white)
 
-## Build the Windows executable
+## What it does
 
-Install Python 3.10 or newer on Windows. Put these two files in the same folder:
+The converter produces two matching files:
 
-- `png_to_hg_btx.py`
-- `build_windows.bat`
+- an indexed **4bpp PNG** with Color Type 3 and at most 16 colors;
+- a **JASC-PAL** palette with Windows CRLF line endings and the exact same palette order.
 
-Double-click `build_windows.bat`. The finished executable will be created at:
+This avoids common hg-engine errors such as `unsupported color type`, `NUL character in file`, and `LF line endings aren't supported`.
 
-```text
-dist\PNG_to_HG_BTX.exe
-```
+## Quick start on Windows
 
-## Use the GUI
+1. Install [Python 3.10 or newer](https://www.python.org/downloads/windows/).
+2. Download this repository and double-click `build_windows.bat`.
+3. The finished application will be created at `dist\PNG_to_HG_BTX.exe`.
+4. Double-click the executable, select a PNG, and choose where to save the converted PNG.
+5. The matching `*-hero.pal` file is created next to it.
 
-Double-click `PNG_to_HG_BTX.exe`, select a PNG, choose the output filename, and the program creates both:
+The executable has a small file-selection GUI and does not require a separate Python installation after it has been built.
 
-```text
-converted.png
-converted-hero.pal
-```
+## hg-engine example
 
-Copy them into the hg-engine folder as needed. For the standard overworld entry 0069, the files should ultimately be named:
+For overworld entry `0069`, place the generated files here:
 
 ```text
 data\graphics\overworlds\0069.png
 data\graphics\overworlds\0069-hero.pal
 ```
 
-The input image must have dimensions divisible by 8, such as 32x768. If it has more than 16 colors, the tool reduces it to 16 colors without dithering. Transparent pixels are composited over the top-left pixel color by default.
+Then rebuild the project:
 
-## Command line mode
-
-The same script also supports command line use:
-
-```bat
-png_to_hg_btx.py 0069.png --out-dir converted --name 0069
+```bash
+rm -f build/pokemonow/1_0069.btx0
+make
 ```
 
-This creates `converted\0069.png` and `converted\0069-hero.pal`.
+## Input requirements
+
+The image width and height must be divisible by 8, for example `32x768`. Images with more than 16 colors are reduced to 16 colors without dithering. Transparent pixels are composited over the top-left pixel color by default, which works well for sprite sheets with a flat background.
+
+## Command-line mode
+
+The same converter can be used without the GUI:
+
+```bash
+python PNG_to_HG_BTX.py 0069.png --out-dir converted --name 0069
+```
+
+This creates:
+
+```text
+converted\0069.png
+converted\0069-hero.pal
+```
+
+Useful options:
+
+```text
+--background 192,184,144   Background for transparent pixels
+--in-place                 Use the input stem for the output PNG
+--name NAME                Choose an output base name
+--out-dir DIR              Choose an output directory
+```
+
+## Project files
+
+```text
+PNG_to_HG_BTX.py           Converter GUI and CLI
+build_windows.bat          One-click Windows build
+requirements.txt           Python dependency list
+.github/workflows/         Automatic Windows build workflow
+```
+
+## Development
+
+```bash
+python -m pip install -r requirements.txt
+python PNG_to_HG_BTX.py path\to\input.png
+```
+
+Pull requests and improvements are welcome.
