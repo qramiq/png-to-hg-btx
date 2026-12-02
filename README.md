@@ -42,6 +42,17 @@ rm -f build/pokemonow/1_0069.btx0
 make
 ```
 
+## Sample output
+
+The repository contains a real converted sample from the `0069` sprite:
+
+<img src="examples/0069.png" alt="Converted 0069 sprite sample" width="128">
+
+- [Download the sample PNG](examples/0069.png)
+- [Download the matching JASC-PAL palette](examples/0069-hero.pal)
+
+The sample is an indexed PNG with 4 bits per pixel, 16 palette entries, and the same palette order as the `.pal` file. The palette uses CRLF line endings as required by hg-engine.
+
 ## Input requirements
 
 The image width and height must be divisible by 8, for example `32x768`. Images with more than 16 colors are reduced to 16 colors without dithering. Transparent pixels are composited over the top-left pixel color by default, which works well for sprite sheets with a flat background.
